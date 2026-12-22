@@ -55,7 +55,7 @@ export function ForgotPasswordForm() {
         type="submit"
         disabled={isLoading || !email}
         size="lg"
-        className="w-full rounded-full bg-brand-600 hover:bg-brand-600/90"
+        className="h-11 w-full rounded-full bg-brand-600 text-white hover:bg-brand-700"
       >
         {isLoading ? "Sending code..." : "Send reset code"}
         {isLoading ? null : <ArrowRight className="size-4" />}

@@ -18,7 +18,7 @@ export default function CaregiverProfilePage() {
     return <p className="p-6 text-sm text-muted-foreground">Caregiver not found</p>;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-3 p-6">
+    <div className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6 lg:p-8">
       <ProfileHero caregiver={caregiver} />
       {caregiver.workerType === "HW" ? (
         <ProfileCredentials credentials={caregiver.credentials} />
@@ -32,8 +32,8 @@ export default function CaregiverProfilePage() {
 
 function ProfileSkeleton() {
   return (
-    <div className="mx-auto max-w-2xl p-6">
-      <Skeleton className="h-96 rounded-card" />
+    <div className="mx-auto max-w-3xl p-4 sm:p-6 lg:p-8">
+      <Skeleton className="h-96 rounded-2xl" />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import { useAppDispatch } from "@/store/hooks";
 import { setCredentials, clearCredentials } from "@/store/slices/auth.slice";
 
@@ -11,6 +11,12 @@ export function useAuthSync() {
 
   useEffect(() => {
     if (status === "loading") return;
+
+    if (session?.error === "RefreshAccessTokenError") {
+      dispatch(clearCredentials());
+      void signOut({ callbackUrl: "/login" });
+      return;
+    }
 
     if (session?.accessToken && session.user?.id) {
       dispatch(

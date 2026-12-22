@@ -32,24 +32,26 @@ export default function BookCaregiverPage() {
   const isReady = form.workerId === id;
 
   return (
-    <div className="mx-auto max-w-lg p-6">
-      <BookingSteps />
+    <div className="mx-auto max-w-xl p-4 sm:p-6 lg:p-8">
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-2xs sm:p-8">
+        <BookingSteps />
 
-      {!isReady ? (
-        <Skeleton className="h-64 rounded-card" />
-      ) : (
-        <EmergencyContactGate>
-          {step === "form" ? (
-            <BookingForm />
-          ) : step === "estimate" ? (
-            <BookingEstimate />
-          ) : step === "payment" ? (
-            <BookingPayment />
-          ) : step === "confirmed" ? (
-            <BookingConfirmed />
-          ) : null}
-        </EmergencyContactGate>
-      )}
+        {!isReady ? (
+          <Skeleton className="h-64 rounded-2xl" />
+        ) : (
+          <EmergencyContactGate>
+            {step === "form" ? (
+              <BookingForm />
+            ) : step === "estimate" ? (
+              <BookingEstimate />
+            ) : step === "payment" ? (
+              <BookingPayment />
+            ) : step === "confirmed" ? (
+              <BookingConfirmed />
+            ) : null}
+          </EmergencyContactGate>
+        )}
+      </div>
     </div>
   );
 }

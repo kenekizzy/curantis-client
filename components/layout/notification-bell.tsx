@@ -10,7 +10,6 @@ import {
 } from "@/store/slices/notification.slice";
 import {
   useMarkAllNotificationsReadMutation,
-  useMarkNotificationReadMutation,
 } from "@/store/api/endpoints/notifications.endpoints";
 import { useNotificationsSync } from "@/features/notifications/hooks/use-notifications-sync";
 
@@ -22,7 +21,6 @@ export function NotificationBell() {
   const unreadCount = useAppSelector(selectUnreadCount);
   const dispatch = useAppDispatch();
   const [markAllReadApi] = useMarkAllNotificationsReadMutation();
-  const [markNotificationReadApi] = useMarkNotificationReadMutation();
 
   const toggle = () => {
     setOpen((prev) => !prev);
@@ -34,28 +32,48 @@ export function NotificationBell() {
 
   return (
     <div className="relative">
-      <button type="button" onClick={toggle} className="relative" aria-label="Notifications">
-        <Bell className="size-5" />
+      <button
+        type="button"
+        onClick={toggle}
+        className="relative flex size-9 items-center justify-center rounded-xl border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground"
+        aria-label="Notifications"
+      >
+        <Bell className="size-4" />
         {unreadCount > 0 ? (
-          <span className="absolute -right-1 -top-1 rounded-full bg-destructive px-1 text-[9px] text-white">
+          <span className="absolute top-1 right-1 flex min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold text-white">
             {unreadCount}
           </span>
         ) : null}
       </button>
 
       {open ? (
-        <div className="absolute right-0 top-7 w-72 rounded-card border border-border bg-popover p-2 shadow-lg">
-          {notifications.slice(0, 10).map((n) => (
-            <div key={n.id} className="border-b border-border p-2 last:border-0">
-              <p className="text-xs font-medium">{n.title}</p>
-              <p className="text-[11px] text-muted-foreground">{n.body}</p>
-            </div>
-          ))}
-          {!notifications.length ? (
-            <p className="p-2 text-center text-xs text-muted-foreground">
-              No notifications
+        <div className="absolute top-11 right-0 z-50 w-80 overflow-hidden rounded-2xl border border-border bg-popover shadow-xl shadow-brand-900/10">
+          <div className="flex items-center justify-between border-b border-border px-4 py-3">
+            <p className="text-xs font-semibold text-foreground">
+              Notifications
             </p>
-          ) : null}
+            <span className="text-[11px] text-muted-foreground">
+              {notifications.length} total
+            </span>
+          </div>
+          <div className="max-h-80 overflow-y-auto p-1.5">
+            {notifications.slice(0, 10).map((n) => (
+              <div
+                key={n.id}
+                className="rounded-xl p-2.5 transition-colors hover:bg-muted/60"
+              >
+                <p className="text-xs font-medium text-foreground">{n.title}</p>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
+                  {n.body}
+                </p>
+              </div>
+            ))}
+            {!notifications.length ? (
+              <p className="py-6 text-center text-xs text-muted-foreground">
+                You&apos;re all caught up.
+              </p>
+            ) : null}
+          </div>
         </div>
       ) : null}
     </div>

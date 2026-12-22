@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { AuthCard } from "@/features/auth/components/auth-card";
+import { resolvePostLoginDestination } from "@/features/auth/utils/post-login-redirect";
 import { Button } from "@/components/ui/button";
 
 export default function GoogleCallbackPage() {
@@ -35,7 +36,10 @@ export default function GoogleCallbackPage() {
           throw new Error("NextAuth session establishment failed");
         }
 
-        router.push("/dashboard");
+        const destination = await resolvePostLoginDestination(accessToken);
+        if (!cancelled) {
+          router.push(destination);
+        }
       } catch (err) {
         console.error(err);
         if (!cancelled) setError(true);
@@ -61,7 +65,7 @@ export default function GoogleCallbackPage() {
       {error && (
         <Button
           onClick={() => router.push("/login")}
-          className="w-full rounded-full bg-brand-600 hover:bg-brand-600/90"
+          className="h-11 w-full rounded-full bg-brand-600 text-white hover:bg-brand-700"
         >
           Back to sign in
         </Button>

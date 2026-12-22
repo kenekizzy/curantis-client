@@ -16,7 +16,7 @@ const CANCELLABLE_STATUSES: BookingStatus[] = ["PENDING", "ACCEPTED", "CONFIRMED
 const REPORTABLE_STATUSES: BookingStatus[] = ["CONFIRMED", "IN_PROGRESS", "COMPLETED"];
 
 const STATUS_LABEL_CLASS: Partial<Record<BookingStatus, string>> = {
-  CONFIRMED: "bg-brand-100 text-brand-900",
+  CONFIRMED: "bg-brand-100 text-brand-900 dark:bg-brand-500/15 dark:text-brand-200",
   PENDING: "bg-pending/20 text-pending",
   COMPLETED: "bg-muted text-muted-foreground",
 };
@@ -27,19 +27,19 @@ export function BookingCard({ booking }: { booking: Booking }) {
   const [reporting, setReporting] = useState(false);
 
   return (
-    <div className="mb-2 rounded-card border border-border p-3">
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-xs font-medium">
+    <div className="rounded-2xl border border-border bg-card p-5 shadow-2xs">
+      <div className="flex items-center justify-between gap-2">
+        <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
           {booking.workerName}
           <Badge className={STATUS_LABEL_CLASS[booking.status] ?? ""}>
             {booking.status}
           </Badge>
         </span>
-        <span className="text-xs font-medium text-verified">
+        <span className="text-sm font-semibold text-verified">
           {koboToNaira(booking.totalAmountKobo)}
         </span>
       </div>
-      <p className="mt-1 text-[11px] text-muted-foreground">
+      <p className="mt-1.5 text-xs text-muted-foreground">
         {booking.categoryName} · {new Date(booking.scheduledStart).toLocaleString()}
       </p>
 

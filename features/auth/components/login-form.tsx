@@ -1,16 +1,31 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { signIn } from "next-auth/react";
+import { getSession, signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
+import { resolvePostLoginDestination } from "../utils/post-login-redirect";
 import { GoogleAuthButton } from "./google-auth-button";
 
-export function LoginForm() {
+function getSafeCallbackUrl(callbackUrl?: string): string | null {
+  if (!callbackUrl || !callbackUrl.startsWith("/") || callbackUrl.startsWith("//")) {
+    return null;
+  }
+  if (
+    callbackUrl.startsWith("/login") ||
+    callbackUrl.startsWith("/register") ||
+    callbackUrl.startsWith("/onboarding")
+  ) {
+    return null;
+  }
+  return callbackUrl;
+}
+
+export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -30,12 +45,26 @@ export function LoginForm() {
       redirect: false,
     });
 
+    if (result?.error === "ACCOUNT_UNVERIFIED") {
+      router.push(
+        `/register/verify-otp?identifier=${encodeURIComponent(email.trim())}&unverified=true`,
+      );
+      return;
+    }
+
     if (result?.error) {
       setError("Invalid email or password");
       setLoading(false);
       return;
     }
-    router.push("/dashboard");
+    const session = await getSession();
+    const destination = await resolvePostLoginDestination(
+      session?.accessToken,
+      session?.user?.email ?? email,
+    );
+    const safeCallback =
+      destination === "/dashboard" ? getSafeCallbackUrl(callbackUrl) : null;
+    router.push(safeCallback ?? destination);
   }
 
   return (
@@ -108,7 +137,7 @@ export function LoginForm() {
           type="submit"
           disabled={loading}
           size="lg"
-          className="w-full rounded-full bg-brand-600 hover:bg-brand-600/90"
+          className="h-11 w-full rounded-full bg-brand-600 text-white hover:bg-brand-700"
         >
           {loading ? "Signing in..." : "Sign in"}
           {loading ? null : <ArrowRight className="size-4" />}

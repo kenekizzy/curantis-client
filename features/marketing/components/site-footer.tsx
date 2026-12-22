@@ -1,55 +1,55 @@
 import Link from "next/link";
-import { HeartHandshake } from "lucide-react";
+import { BrandLogo } from "@/components/shared/brand-logo";
 
 const FOOTER_COLUMNS = [
   {
     title: "Product",
     links: [
-      { href: "#how-it-works", label: "How it works" },
+      { href: "/#how-it-works", label: "How it works" },
       { href: "/search", label: "Caregivers" },
-      { href: "#pricing", label: "Pricing" },
+      { href: "/#pricing", label: "Pricing" },
     ],
   },
   {
-    title: "Company",
+    title: "Account",
     links: [
-      { href: "#", label: "About" },
-      { href: "#", label: "Careers" },
-      { href: "#faq", label: "FAQ" },
+      { href: "/register", label: "Create account" },
+      { href: "/login", label: "Log in" },
+      { href: "/#faq", label: "FAQ" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { href: "#", label: "Privacy" },
-      { href: "#", label: "Terms" },
-      { href: "#", label: "Contact" },
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms of Service" },
     ],
   },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="bg-brand-900 text-white/70">
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 sm:grid-cols-2 md:grid-cols-4">
+    <footer className="border-t border-white/10 bg-brand-950 text-white/70">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 md:grid-cols-4">
         <div>
-          <div className="flex items-center gap-1.5">
-            <HeartHandshake className="size-5 text-brand-100" />
-            <span className="text-sm font-semibold text-white">
-              CareGiverNG<span className="text-brand-100"> Hire</span>
-            </span>
-          </div>
-          <p className="mt-2 text-xs">
-            Verified home care, matched in minutes.
+          <BrandLogo href="/" suffix="Hire" variant="inverted" size="sm" />
+          <p className="mt-3 max-w-xs text-xs leading-relaxed text-white/60">
+            Verified home care across Nigeria — NIN-checked caregivers,
+            transparent pricing, and escrow payment protection.
           </p>
         </div>
         {FOOTER_COLUMNS.map((column) => (
           <div key={column.title}>
-            <p className="text-xs font-semibold text-white">{column.title}</p>
-            <ul className="mt-2 space-y-1.5">
+            <p className="text-xs font-semibold tracking-wide text-white uppercase">
+              {column.title}
+            </p>
+            <ul className="mt-3 space-y-2.5">
               {column.links.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-xs hover:text-white">
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/65 transition-colors hover:text-white"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -58,7 +58,7 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="border-t border-white/10 px-6 py-4 text-center text-xs">
+      <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-white/50 sm:px-6">
         © {new Date().getFullYear()} CareGiverNG. All rights reserved.
       </div>
     </footer>

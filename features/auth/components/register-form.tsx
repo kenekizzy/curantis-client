@@ -87,7 +87,7 @@ export function RegisterForm() {
           type="submit"
           disabled={isLoading}
           size="lg"
-          className="w-full rounded-full bg-brand-600 hover:bg-brand-600/90"
+          className="h-11 w-full rounded-full bg-brand-600 text-white hover:bg-brand-700"
         >
           {isLoading ? "Creating account..." : "Create account"}
           {isLoading ? null : <ArrowRight className="size-4" />}

@@ -5,9 +5,13 @@ import { LoginForm } from "@/features/auth/components/login-form";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ verified?: string; reset?: string }>;
+  searchParams: Promise<{
+    verified?: string;
+    reset?: string;
+    callbackUrl?: string;
+  }>;
 }) {
-  const { verified, reset } = await searchParams;
+  const { verified, reset, callbackUrl } = await searchParams;
 
   return (
     <AuthCard
@@ -20,7 +24,7 @@ export default async function LoginPage({
       ) : reset === "true" ? (
         <AuthNotice>Password reset — log in with your new password.</AuthNotice>
       ) : null}
-      <LoginForm />
+      <LoginForm callbackUrl={callbackUrl} />
     </AuthCard>
   );
 }

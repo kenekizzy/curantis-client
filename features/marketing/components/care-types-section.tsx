@@ -1,74 +1,105 @@
-import { HeartHandshake, Stethoscope, Activity, Baby } from "lucide-react";
+import Link from "next/link";
+import {
+  Activity,
+  ArrowUpRight,
+  Baby,
+  HeartHandshake,
+  Stethoscope,
+} from "lucide-react";
 
 const CARE_TYPES = [
   {
     icon: HeartHandshake,
     title: "Home Care Aides",
     tag: "Most Booked",
-    tagClassName: "bg-brand-100 text-brand-900",
+    tagClassName:
+      "bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-200",
     description:
-      "Daily living support, companionship, and personal hygiene assistance for elderly or recovering patients.",
+      "Daily living support, warm companionship, meal prep, and personal hygiene assistance for elderly or recovering loved ones.",
   },
   {
     icon: Stethoscope,
     title: "Registered Nurses",
     tag: "Verified RN",
-    tagClassName: "bg-verified/10 text-verified",
+    tagClassName: "bg-verified/15 text-verified",
     description:
-      "Certified nurses for post-surgical care, wound dressing, medication administration, and monitoring.",
+      "Licensed nurses for post-surgical recovery, wound dressing, IV therapy, medication management, and vital-signs monitoring.",
   },
   {
     icon: Activity,
     title: "Physiotherapists",
     tag: "Specialist",
-    tagClassName: "bg-pending/10 text-pending",
+    tagClassName: "bg-pending/15 text-pending",
     description:
-      "Mobility recovery, stroke rehabilitation, and exercise therapy in the comfort of your home.",
+      "Structured mobility recovery, stroke rehabilitation, and therapeutic exercises delivered safely at home.",
   },
   {
     icon: Baby,
     title: "Pediatric Caregivers",
     tag: "Child-Safe",
-    tagClassName: "bg-brand-600/10 text-brand-600",
+    tagClassName:
+      "bg-brand-600/10 text-brand-700 dark:bg-brand-500/15 dark:text-brand-200",
     description:
-      "Trained child-care specialists for newborns, toddlers, and children with special needs.",
+      "Background-checked child-care specialists for newborns, toddlers, and children requiring attentive special-needs care.",
   },
 ];
 
 export function CareTypesSection() {
   return (
-    <section className="bg-brand-100/40 px-6 py-16 sm:py-24">
-      <div className="mx-auto max-w-5xl">
-        <div className="mx-auto max-w-xl text-center">
-          <span className="text-xs font-semibold tracking-wide text-brand-600 uppercase">
-            Who you can hire
-          </span>
-          <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">
-            Every type of care, covered
-          </h2>
+    <section className="border-y border-border/60 bg-muted/50 px-4 py-20 dark:bg-muted/25 sm:px-6 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="max-w-xl">
+            <span className="inline-flex rounded-badge bg-brand-100 px-3 py-1 text-xs font-semibold tracking-wide text-brand-700 uppercase dark:bg-brand-500/15 dark:text-brand-200">
+              Who you can hire
+            </span>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              Every type of home care, covered
+            </h2>
+            <p className="mt-2.5 text-base text-muted-foreground">
+              Choose the right level of clinical expertise and daily support for
+              your family&apos;s needs.
+            </p>
+          </div>
+          <Link
+            href="/search"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-500"
+          >
+            Browse all caregivers
+            <ArrowUpRight className="size-4" />
+          </Link>
         </div>
 
-        <div className="mt-10 grid gap-3 sm:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {CARE_TYPES.map((type) => (
-            <div
+            <Link
               key={type.title}
-              className="rounded-card border border-border bg-background p-5"
+              href="/search"
+              className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md dark:hover:border-brand-500/40"
             >
-              <div className="flex items-start justify-between">
-                <div className="flex size-9 items-center justify-center rounded-lg bg-brand-100">
-                  <type.icon className="size-4 text-brand-600" />
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-brand-100 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white dark:bg-brand-500/15 dark:text-brand-200">
+                    <type.icon className="size-5" />
+                  </div>
+                  <span
+                    className={`rounded-badge px-2.5 py-1 text-xs font-medium ${type.tagClassName}`}
+                  >
+                    {type.tag}
+                  </span>
                 </div>
-                <span
-                  className={`rounded-badge px-2 py-0.5 text-[10px] font-medium ${type.tagClassName}`}
-                >
-                  {type.tag}
-                </span>
+                <h3 className="mt-5 text-lg font-semibold text-foreground">
+                  {type.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {type.description}
+                </p>
               </div>
-              <p className="mt-3 text-sm font-medium">{type.title}</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {type.description}
-              </p>
-            </div>
+              <span className="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 transition-transform group-hover:translate-x-0.5 dark:text-brand-500">
+                Explore {type.title.toLowerCase()}
+                <ArrowUpRight className="size-3.5" />
+              </span>
+            </Link>
           ))}
         </div>
       </div>

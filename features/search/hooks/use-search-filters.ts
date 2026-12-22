@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { setSearchFilters, selectSearchFilters } from "@/store/slices/ui.slice";
+import {
+  replaceSearchFilters,
+  selectSearchFilters,
+} from "@/store/slices/ui.slice";
 import type { SearchParams } from "@/store/api/endpoints/caregivers.endpoints";
 
 const WORKER_TYPES = new Set(["HW", "HS"]);
@@ -28,6 +31,9 @@ function parseFiltersFromUrl(searchParams: URLSearchParams): SearchParams {
 
   const categoryId = searchParams.get("categoryId");
   if (categoryId) filters.categoryId = categoryId;
+
+  const careType = searchParams.get("careType");
+  if (careType) filters.careType = careType;
 
   const minRating = searchParams.get("minRating");
   if (minRating) filters.minRating = Number(minRating);
@@ -60,25 +66,35 @@ export function useSearchFiltersSync() {
   const pathname = usePathname();
   const dispatch = useAppDispatch();
   const filters = useAppSelector(selectSearchFilters);
+  const hasHydratedRef = useRef(false);
 
-  // URL → Redux on mount (deep-linkable search)
+  // URL → Redux on mount (deep-linkable search & post-onboarding pre-filtering)
   useEffect(() => {
     const urlFilters = parseFiltersFromUrl(searchParams);
-    if (Object.keys(urlFilters).length) dispatch(setSearchFilters(urlFilters));
+    if (Object.keys(urlFilters).length) {
+      dispatch(replaceSearchFilters(urlFilters));
+    }
+    hasHydratedRef.current = true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Redux → URL on filter change (shareable link)
+  // Redux → URL on subsequent filter changes (shareable link)
   useEffect(() => {
+    if (!hasHydratedRef.current) return;
+
     const params = new URLSearchParams();
     Object.entries(filters).forEach(([key, value]) => {
-      if (value === undefined) return;
+      if (value === undefined || value === "") return;
       if (Array.isArray(value)) {
         value.forEach((item) => params.append(key, String(item)));
       } else {
         params.set(key, String(value));
       }
     });
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, {
+      scroll: false,
+    });
   }, [filters, pathname, router]);
 }

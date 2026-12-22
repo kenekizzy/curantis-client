@@ -11,6 +11,7 @@ declare module "next-auth" {
 
   interface Session {
     accessToken: string;
+    error?: "RefreshAccessTokenError";
     user: {
       id: string;
       name?: string | null;
@@ -25,5 +26,6 @@ declare module "next-auth/jwt" {
   interface JWT {
     accessToken?: string;
     role?: string;
+    error?: "RefreshAccessTokenError";
   }
 }

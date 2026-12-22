@@ -21,14 +21,21 @@ const uiSlice = createSlice({
     setSearchFilters: (state, action: PayloadAction<Partial<SearchParams>>) => {
       state.searchFilters = { ...state.searchFilters, ...action.payload };
     },
+    replaceSearchFilters: (state, action: PayloadAction<SearchParams>) => {
+      state.searchFilters = action.payload;
+    },
     clearSearchFilters: (state) => {
       state.searchFilters = {};
     },
   },
 });
 
-export const { toggleSidebar, setSearchFilters, clearSearchFilters } =
-  uiSlice.actions;
+export const {
+  toggleSidebar,
+  setSearchFilters,
+  replaceSearchFilters,
+  clearSearchFilters,
+} = uiSlice.actions;
 export const uiReducer = uiSlice.reducer;
 
 export const selectSearchFilters = (state: { ui: UiState }) =>

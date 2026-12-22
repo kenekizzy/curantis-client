@@ -9,6 +9,7 @@ import {
 } from "@/store/api/endpoints/auth.endpoints";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { OtpInput } from "./otp-input";
 
 export function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -56,13 +57,12 @@ export function ResetPasswordForm() {
       </p>
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium">Reset code</label>
-        <Input
+        <label className="mb-2 block text-sm font-medium">Reset code</label>
+        <OtpInput
           value={code}
-          onChange={(event) => setCode(event.target.value)}
-          maxLength={6}
-          placeholder="000000"
-          className="h-11 rounded-xl bg-muted/50"
+          onChange={setCode}
+          disabled={isLoading}
+          hasError={Boolean(error)}
         />
       </div>
 
@@ -120,7 +120,7 @@ export function ResetPasswordForm() {
         onClick={handleSubmit}
         disabled={!canSubmit || isLoading}
         size="lg"
-        className="w-full rounded-full bg-brand-600 hover:bg-brand-600/90"
+        className="h-11 w-full rounded-full bg-brand-600 text-white hover:bg-brand-700"
       >
         {isLoading ? "Resetting password..." : "Reset password"}
         {isLoading ? null : <ArrowRight className="size-4" />}

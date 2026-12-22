@@ -5,11 +5,14 @@ import { ShareProfileLink } from "@/components/shared/share-profile-link";
 import type { Caregiver } from "@/store/api/endpoints/caregivers.endpoints";
 
 export function ProfileHero({ caregiver }: { caregiver: Caregiver }) {
+  const rating = Number(caregiver.avgRating ?? 0);
+  const formattedRating = Number.isFinite(rating) ? rating.toFixed(1) : "0.0";
+
   return (
     <div className="flex gap-4 rounded-card border border-border p-4">
       <Avatar size="lg" className="shrink-0">
         <AvatarImage src={caregiver.avatarUrl ?? undefined} alt="" />
-        <AvatarFallback>{caregiver.fullName.charAt(0)}</AvatarFallback>
+        <AvatarFallback>{(caregiver.fullName || "C").charAt(0)}</AvatarFallback>
       </Avatar>
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex items-center gap-1.5">
@@ -20,7 +23,7 @@ export function ProfileHero({ caregiver }: { caregiver: Caregiver }) {
         </div>
         <p className="flex items-center gap-1 text-sm text-muted-foreground">
           <Star className="size-4 fill-current text-pending" />
-          {caregiver.avgRating.toFixed(1)} ({caregiver.reviewCount} reviews) ·{" "}
+          {formattedRating} ({caregiver.reviewCount ?? 0} reviews) ·{" "}
           {caregiver.state}, {caregiver.lga}
         </p>
         <p className="text-sm font-medium">
